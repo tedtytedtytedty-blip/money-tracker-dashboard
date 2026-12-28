@@ -1,5 +1,14 @@
-const CACHE_NAME = "money-tracker-dashboard-v16";
-const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon.svg", "./icons/backup.svg", "./icons/entry.svg"];
+const CACHE_NAME = "money-tracker-dashboard-v17";
+const APP_SHELL = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./icons/icon.svg",
+  "./icons/entry.svg",
+  "./icons/text.svg",
+  "./icons/recheck.svg",
+  "./icons/backup.svg"
+];
 
 self.addEventListener("install", event => {
   event.waitUntil(

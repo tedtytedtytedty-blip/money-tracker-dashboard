@@ -1,15 +1,15 @@
 {
   "id": "./",
-  "name": "Money Tracker Dashboard",
+  "name": "Money Tracker Command Hub",
   "short_name": "Money Tracker",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
-  "background_color": "#031719",
-  "theme_color": "#031719",
-  "description": "Money Tracker Dashboard app shortcuts",
+  "background_color": "#040a09",
+  "theme_color": "#040a09",
+  "description": "Money Tracker Neo-Matrix Command Hub",
   "categories": ["finance", "utilities"],
   "prefer_related_applications": false,
   "icons": [
@@ -28,25 +28,25 @@
   ],
   "shortcuts": [
     {
-      "name": "พิมพ์รายการ (0 Credit)",
-      "short_name": "Text 0฿",
+      "name": "Text",
+      "short_name": "Text",
       "description": "เปิดหน้า Web Text เพื่อพิมพ์บันทึกหลายรายการแบบไม่ใช้เครดิต Make",
       "url": "./?go=text",
-      "icons": [{ "src": "./icons/entry.svg", "sizes": "any", "type": "image/svg+xml" }]
+      "icons": [{ "src": "./icons/text.svg", "sizes": "any", "type": "image/svg+xml" }]
     },
     {
-      "name": "เปิด Dashboard",
+      "name": "Dashboard",
       "short_name": "Dashboard",
       "description": "เปิดแดชบอร์ดสรุปรายรับ-รายจ่ายล่าสุด",
       "url": "./?go=dashboard",
       "icons": [{ "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
     },
     {
-      "name": "ตรวจ RE-CHECK",
+      "name": "RE-CHECK",
       "short_name": "RE-CHECK",
       "description": "เปิดแท็บ RE-CHECK ใน Google Sheets",
       "url": "./?go=recheck",
-      "icons": [{ "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+      "icons": [{ "src": "./icons/recheck.svg", "sizes": "any", "type": "image/svg+xml" }]
     }
   ]
 }
