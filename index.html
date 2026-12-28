@@ -1,142 +1,256 @@
 <!doctype html>
-<html lang="en">
+<html lang="th">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#031a1c">
 <meta name="description" content="Money Tracker Dashboard launcher">
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
 <title>Money Tracker Dashboard</title>
+<script>
+(() => {
+  const routes = {
+    text: "https://script.google.com/macros/s/AKfycbz3fkbBgqKROrEy4hq3vdLrS930Syr-MiEVWL4x5SiCP-VMVbPZX31zQHIq7oKrzKLn/exec?mode=text",
+    entry: "https://script.google.com/macros/s/AKfycbz3fkbBgqKROrEy4hq3vdLrS930Syr-MiEVWL4x5SiCP-VMVbPZX31zQHIq7oKrzKLn/exec",
+    dashboard: "https://script.google.com/macros/s/AKfycbzGC0qvGpfZ8OmwmdCT6fKiFZTBgW0S2AKghqW1k3leFL5cQjsp-z3P3H3z0fF-NV1V/exec",
+    sheets: "https://docs.google.com/spreadsheets/d/1WLIRo-jHN1IIBQTnGeKp9rsh-a0ntzjDt35XrKXHN-Q/edit?gid=34336380#gid=34336380",
+    recheck: "https://docs.google.com/spreadsheets/d/1WLIRo-jHN1IIBQTnGeKp9rsh-a0ntzjDt35XrKXHN-Q/edit?gid=1931047206#gid=1931047206"
+  };
+  const go = new URLSearchParams(location.search).get("go");
+  if (go && routes[go]) location.replace(routes[go]);
+})();
+</script>
 <style>
 :root{color-scheme:dark;--bg:#031719;--text:#f8fbfc;--muted:#b8c3c7;--green:#08e69a}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#031719}
-body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);min-height:100svh;overflow-x:hidden;background:radial-gradient(ellipse at 80% -6%,rgba(0,235,177,.35),transparent 34%),radial-gradient(ellipse at -8% 48%,rgba(0,174,200,.23),transparent 29%),radial-gradient(ellipse at 107% 72%,rgba(0,235,108,.16),transparent 31%),linear-gradient(155deg,#02151b 0%,#021719 48%,#030b1c 100%);display:flex;justify-content:center;position:relative;isolation:isolate}
+html,body{box-sizing:border-box;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;min-height:100%;background:#031719;overflow-x:hidden!important}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Thai",sans-serif;color:var(--text);display:grid!important;grid-template-columns:minmax(0,1fr)!important;justify-items:center!important;align-items:stretch!important;width:100vw!important;min-width:100vw!important;min-height:100vh!important;min-height:100dvh!important;background:radial-gradient(ellipse at 80% -6%,rgba(0,235,177,.35),transparent 34%),radial-gradient(ellipse at -8% 48%,rgba(0,174,200,.23),transparent 29%),radial-gradient(ellipse at 107% 72%,rgba(0,235,108,.16),transparent 31%),linear-gradient(155deg,#02151b 0%,#021719 48%,#030b1c 100%);position:relative;isolation:isolate}
 body:before,body:after{content:"";position:fixed;pointer-events:none;border:1px solid rgba(0,238,194,.45);filter:drop-shadow(0 0 12px rgba(0,227,194,.12));z-index:-1}
 body:before{width:66vw;height:66vw;max-width:680px;max-height:680px;border-radius:48% 52% 65% 35%;top:-48vw;left:-30vw;transform:rotate(-28deg);background:linear-gradient(140deg,rgba(0,160,185,.2),rgba(0,35,46,.02))}
 body:after{width:80vw;height:80vw;max-width:720px;max-height:720px;border-radius:55% 45% 30% 70%;right:-58vw;bottom:-44vw;transform:rotate(26deg);background:linear-gradient(140deg,rgba(0,255,122,.12),rgba(0,43,57,.02))}
-main{position:relative;z-index:1;width:100%;max-width:560px;min-height:100svh;padding:clamp(8px,1.5vh,18px) 12px max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,1.9vh,22px)}
-.brand{width:100%;display:flex;align-items:center;flex-direction:column;text-align:center;gap:clamp(4px,.85vh,8px);transform:translateY(-16px)}
-.brand-mark{width:clamp(170px,43vw,235px);height:clamp(170px,43vw,235px);display:block;filter:drop-shadow(0 12px 28px rgba(0,255,172,.17))}
-h1{margin:0;font-weight:760;letter-spacing:-.055em;line-height:1.02;font-size:clamp(32px,9vw,46px);text-shadow:0 2px 16px rgba(255,255,255,.08)}
-.subtitle{margin:1px 0 0;color:#c4cdd1;font-weight:300;letter-spacing:.015em;font-size:clamp(27px,7vw,36px);line-height:1.05}
-.grid{width:min(85%,520px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-inline:auto}
-.tile{aspect-ratio:.90;min-width:0;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-radius:clamp(24px,7vw,34px);border:1px solid var(--edge);background:linear-gradient(148deg,var(--tile-a) 0%,var(--tile-b) 52%,rgba(1,15,22,.98) 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),inset 1px 0 0 rgba(255,255,255,.12),inset -1px -2px 0 rgba(0,0,0,.28),inset 0 -20px 32px rgba(0,0,0,.24),0 2px 0 rgba(255,255,255,.08),0 5px 0 rgba(0,0,0,.24),0 13px 23px rgba(0,0,0,.3),0 19px 32px rgba(0,0,0,.17),0 0 23px var(--glow);transition:transform 150ms cubic-bezier(.2,.8,.2,1),box-shadow 150ms ease,filter 150ms ease;text-decoration:none;isolation:isolate;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;outline:none}
+.matrix-canvas{position:fixed!important;left:0!important;top:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;z-index:0;pointer-events:none;opacity:.76;contain:strict;display:block!important}
+main{grid-column:1!important;justify-self:center!important;align-self:center!important;position:relative;z-index:1;width:min(100vw,560px)!important;min-width:0!important;max-width:560px!important;min-height:100dvh;margin:0 auto!important;padding:clamp(10px,1.8vh,20px) 12px max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,1.6vh,16px)}
+.brand{width:100%!important;display:flex;align-items:center;flex-direction:column;text-align:center;gap:clamp(2px,.6vh,6px)}
+.brand-mark{width:clamp(118px,26vw,172px);height:clamp(118px,26vw,172px);display:block;filter:drop-shadow(0 12px 24px rgba(0,255,172,.17))}
+h1{margin:0;font-weight:760;letter-spacing:-.05em;line-height:1.02;font-size:clamp(30px,8vw,42px);text-shadow:0 2px 16px rgba(255,255,255,.08)}
+.subtitle{margin:0;color:#c4cdd1;font-weight:300;letter-spacing:.015em;font-size:clamp(20px,5.2vw,28px);line-height:1.1}
+
+/* Phase 2: Live Monthly Mini Status Bar */
+.mini-status{width:min(88vw,520px);max-width:520px;margin:0 auto;padding:10px 13px;border-radius:18px;border:1px solid rgba(8,230,154,.46);background:linear-gradient(145deg,rgba(4,34,40,.84),rgba(2,18,24,.88));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 8px 20px rgba(0,0,0,.32),0 0 18px rgba(0,235,177,.12);display:flex;flex-direction:column;gap:8px;position:relative;z-index:2}
+.mini-status-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap;min-width:0}
+.mini-month{font-size:12px;font-weight:650;color:#d6f5ec;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-top-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.mini-invest-pill{font-size:11px;font-weight:600;color:#d7c6ff;background:rgba(155,121,239,.18);border:1px solid rgba(176,148,255,.45);border-radius:999px;padding:2px 8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mini-recheck-badge{font-size:11px;font-weight:700;text-decoration:none;border-radius:999px;padding:2px 8px;white-space:nowrap;transition:transform 120ms ease}
+.mini-recheck-badge.ok{color:#66ffc6;background:rgba(8,230,154,.16);border:1px solid rgba(8,230,154,.55)}
+.mini-recheck-badge.warn{color:#ffd670;background:rgba(255,176,32,.22);border:1px solid rgba(255,196,77,.78)}
+.mini-recheck-badge.loading{color:#a8c5cf;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)}
+.mini-recheck-badge:active{transform:scale(.95)}
+.mini-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:6px;border-top:1px solid rgba(126,245,207,.16)}
+.mini-kpi{display:flex;flex-direction:column;gap:1px;min-width:0}
+.mini-kpi:not(:first-child){border-left:1px solid rgba(126,245,207,.14);padding-left:8px}
+.mini-kpi-label{font-size:11px;color:#93bdb7;line-height:1.2}
+.mini-kpi-val{font-size:clamp(13px,3.6vw,15px);font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-kpi-val.inc{color:#5cffc2}
+.mini-kpi-val.exp{color:#ff9bb5}
+.mini-kpi-val.bal{color:#e8f7ff}
+.mini-kpi-val.neg{color:#ffd166}
+
+/* Main 2x2 Glass Tiles */
+.grid{width:min(88vw,520px)!important;max-width:520px!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-inline:auto}
+.tile{aspect-ratio:.95;min-width:0;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-radius:clamp(24px,6.5vw,32px);border:1px solid var(--edge);background:linear-gradient(148deg,var(--tile-a) 0%,var(--tile-b) 52%,rgba(1,15,22,.98) 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),inset 1px 0 0 rgba(255,255,255,.12),inset -1px -2px 0 rgba(0,0,0,.28),inset 0 -20px 32px rgba(0,0,0,.24),0 2px 0 rgba(255,255,255,.08),0 5px 0 rgba(0,0,0,.24),0 13px 23px rgba(0,0,0,.3),0 19px 32px rgba(0,0,0,.17),0 0 23px var(--glow);transition:transform 150ms cubic-bezier(.2,.8,.2,1),box-shadow 150ms ease,filter 150ms ease;text-decoration:none;isolation:isolate;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;outline:none}
 .tile:before{content:"";position:absolute;inset:1px;border-radius:inherit;background:radial-gradient(ellipse at 28% -4%,rgba(255,255,255,.24),transparent 44%),linear-gradient(145deg,rgba(255,255,255,.09) 0%,transparent 27%,transparent 67%,rgba(0,0,0,.25) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);z-index:0;opacity:.88;transition:opacity 120ms ease;pointer-events:none}
-.tile:after{display:none}
-.tile:active{transform:translateY(4px) scale(.978);filter:brightness(1.07);box-shadow:inset 0 2px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(0,0,0,.38),inset 0 -16px 25px rgba(0,0,0,.28),0 1px 0 rgba(255,255,255,.04),0 3px 0 rgba(0,0,0,.2),0 7px 13px rgba(0,0,0,.27),0 0 17px var(--glow)}
-.tile:active:before{opacity:1}
-.tile:active svg{transform:translateY(3px) scale(.966);filter:drop-shadow(0 1px 1px rgba(0,0,0,.26))}.tile:active img.tile-icon{transform:translateY(3px) scale(.966);filter:drop-shadow(0 1px 1px rgba(0,0,0,.26))}
+.tile:active{transform:translateY(4px) scale(.978);filter:brightness(1.07)}
+.tile:active svg,.tile:active img.tile-icon{transform:translateY(3px) scale(.966)}
 .tile:focus-visible{outline:2px solid rgba(255,255,255,.95);outline-offset:4px}
-@media (hover:hover) and (pointer:fine){.tile:hover{transform:translateY(-2px);box-shadow:inset 0 2px 0 rgba(255,255,255,.42),inset 0 -3px 0 rgba(0,0,0,.24),0 3px 0 rgba(255,255,255,.1),0 8px 0 rgba(0,0,0,.22),0 18px 28px rgba(0,0,0,.34),0 0 27px var(--glow)}.tile:hover:before{opacity:1}.tile:hover svg{transform:translateY(-3px) perspective(700px) rotateX(1deg)}.tile:hover img.tile-icon{transform:translateY(-3px) perspective(700px) rotateX(1deg)}}
-.tile svg{width:98%;height:98%;max-width:225px;max-height:225px;overflow:visible;position:relative;z-index:1;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;filter:drop-shadow(0 10px 8px rgba(0,0,0,.26)) drop-shadow(0 2px 1px rgba(255,255,255,.09));transform:translateY(-2px) perspective(700px) rotateX(1deg);transform-origin:center center;transition:transform 150ms cubic-bezier(.2,.8,.2,1),filter 150ms ease}
-.tile img.tile-icon{width:92%;height:92%;max-width:225px;max-height:225px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 10px 8px rgba(0,0,0,.28));transform:translateY(-2px);transform-origin:center center;transition:transform 150ms cubic-bezier(.2,.8,.2,1),filter 150ms ease}
-.dashboard{--tile-a:rgba(0,108,220,.8);--tile-b:rgba(0,196,171,.48);--edge:rgba(61,224,255,.92);--glow:rgba(0,193,255,.17);--icon-top:rgba(41,195,255,.25);--icon-bottom:rgba(0,32,77,.65);--icon-edge:rgba(116,228,255,.68)}
-.sheets{--tile-a:rgba(0,180,100,.68);--tile-b:rgba(0,110,84,.58);--edge:rgba(53,255,166,.8);--glow:rgba(0,237,128,.15);--icon-top:rgba(76,255,176,.22);--icon-bottom:rgba(0,46,37,.68);--icon-edge:rgba(111,255,185,.62)}
-.line{--tile-a:rgba(0,216,78,.62);--tile-b:rgba(0,95,69,.7);--edge:rgba(69,255,144,.8);--glow:rgba(0,255,99,.16);--icon-top:rgba(91,255,119,.2);--icon-bottom:rgba(0,51,30,.72);--icon-edge:rgba(120,255,148,.62)}
-.backup{--tile-a:rgba(0,104,220,.78);--tile-b:rgba(0,36,105,.94);--edge:rgba(69,177,255,.9);--glow:rgba(0,123,255,.2);--icon-top:rgba(61,183,255,.24);--icon-bottom:rgba(0,25,74,.78);--icon-edge:rgba(115,211,255,.68)}
-@media(min-width:560px){main{justify-content:center;padding-top:18px}.grid{width:min(85%,520px);gap:13px}.tile{aspect-ratio:.94}.tile svg{max-width:250px;max-height:250px}}
-@media(max-height:760px){main{gap:clamp(8px,1.3vh,14px);padding-top:6px;padding-bottom:max(16px,env(safe-area-inset-bottom))}.brand{transform:translateY(-10px)}.brand-mark{width:clamp(130px,30vh,190px);height:clamp(130px,30vh,190px)}h1{font-size:clamp(29px,7.5vw,39px)}.subtitle{font-size:clamp(23px,5.8vw,31px)}.grid{width:min(85%,460px);gap:9px}.tile{border-radius:24px;aspect-ratio:.98}.tile svg{max-width:210px;max-height:210px}}
-.
-.entry{--tile-a:rgba(55,141,255,.82);--tile-b:rgba(75,20,93,.96);--edge:rgba(255,107,190,.98);--glow:rgba(245,55,164,.27);--icon-top:rgba(255,163,217,.26);--icon-bottom:rgba(50,4,47,.72);--icon-edge:rgba(255,178,222,.78)}
-.backup-mini-wrap{width:min(85vw,520px);display:flex;justify-content:center;align-items:center;position:relative;z-index:2;flex:0 0 auto;margin:0 auto;padding:1px 0 4px}
-.backup-mini{width:clamp(108px,28vw,124px);min-height:43px;display:flex;align-items:center;justify-content:space-between;gap:9px;padding:5px 7px 5px 14px;border:1px solid rgba(62,177,255,.95);border-radius:14px;background:linear-gradient(145deg,rgba(13,99,167,.82),rgba(3,30,63,.97));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -8px 14px rgba(0,0,0,.24),0 4px 12px rgba(0,0,0,.24),0 0 17px rgba(0,125,255,.2);text-decoration:none;opacity:.94;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform 130ms ease,opacity 130ms ease}
-.backup-mini-label{font-size:13px;font-weight:750;letter-spacing:.01em;color:#e8f8ff;line-height:1}
-.backup-mini img{display:block;width:29px;height:29px;flex:0 0 29px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.22))}
-.backup-mini:active{transform:scale(.94);opacity:1}
-.backup-mini:focus-visible{outline:2px solid rgba(255,255,255,.95);outline-offset:3px}
-@media (hover:hover) and (pointer:fine){.backup-mini:hover{opacity:1;transform:translateY(-1px)}}
-.matrix-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.78;contain:strict}
-@media(prefers-reduced-motion:reduce){.tile,.tile svg,.tile:before{animation:none!important;transition:none!important}.matrix-canvas{opacity:.62}.tile:active,.tile:hover,.tile:active svg,.tile:hover svg{transform:none}}
+@media (hover:hover) and (pointer:fine){.tile:hover{transform:translateY(-2px)}.tile:hover:before{opacity:1}}
+.tile svg{width:95%;height:95%;max-width:215px;max-height:215px;overflow:visible;position:relative;z-index:1;filter:drop-shadow(0 10px 8px rgba(0,0,0,.26));transform:translateY(-2px);transition:transform 150ms cubic-bezier(.2,.8,.2,1)}
+.tile img.tile-icon{width:89%;height:89%;max-width:215px;max-height:215px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 10px 8px rgba(0,0,0,.28));transform:translateY(-2px);transition:transform 150ms cubic-bezier(.2,.8,.2,1)}
+.dashboard{--tile-a:rgba(0,108,220,.8);--tile-b:rgba(0,196,171,.48);--edge:rgba(61,224,255,.92);--glow:rgba(0,193,255,.17)}
+.sheets{--tile-a:rgba(0,180,100,.68);--tile-b:rgba(0,110,84,.58);--edge:rgba(53,255,166,.8);--glow:rgba(0,237,128,.15)}
+.line{--tile-a:rgba(0,216,78,.62);--tile-b:rgba(0,95,69,.7);--edge:rgba(69,255,144,.8);--glow:rgba(0,255,99,.16)}
+.tile.entry{--tile-a:rgba(255,77,176,.34);--tile-b:rgba(105,27,135,.22);--edge:rgba(255,123,192,.70);--glow:rgba(255,54,157,.12)}
 
-/* Viewport-width guard: keep the launcher full-width even in installed/mobile webviews. */
-html,body{width:100%!important;min-width:100%!important}
-body{min-width:100vw!important}
-main{width:min(100vw,560px)!important;min-width:min(100vw,560px)!important;max-width:560px!important;flex:0 0 auto!important;margin-left:auto!important;margin-right:auto!important}
-.brand{width:100%!important}
-.grid{width:min(85vw,520px)!important;max-width:520px!important}
-.backup-mini-wrap{width:min(85vw,520px)!important;margin-left:auto!important;margin-right:auto!important}
+/* Bottom 3 Mini Pills Row (Text 0฿ | RE-CHECK | Backup) */
+.mini-pills-row{width:min(88vw,520px)!important;max-width:520px!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 auto;position:relative;z-index:2;padding:2px 0 4px}
+.mini-pill{min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 8px;border-radius:14px;text-decoration:none;font-size:12px;font-weight:750;letter-spacing:.005em;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform 130ms ease,opacity 130ms ease;opacity:.95}
+.mini-pill:active{transform:scale(.94);opacity:1}
+.mini-pill:focus-visible{outline:2px solid rgba(255,255,255,.95);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.mini-pill:hover{opacity:1;transform:translateY(-1px)}}
+.mini-pill.text-entry{color:#fff0fa;border:1px solid rgba(255,140,204,.8);background:linear-gradient(145deg,rgba(210,55,145,.58),rgba(74,18,90,.84));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 12px rgba(0,0,0,.28),0 0 14px rgba(255,77,176,.16)}
+.mini-pill.recheck{color:#fff6dc;border:1px solid rgba(255,211,105,.74);background:linear-gradient(145deg,rgba(196,136,20,.56),rgba(70,42,4,.84));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 4px 12px rgba(0,0,0,.28),0 0 14px rgba(255,196,77,.14)}
+.mini-pill.backup{color:#e8f8ff;border:1px solid rgba(62,177,255,.82);background:linear-gradient(145deg,rgba(13,99,167,.70),rgba(3,30,63,.86));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 4px 12px rgba(0,0,0,.28),0 0 14px rgba(0,125,255,.16)}
+.mini-pill img{width:20px;height:20px;flex:0 0 20px;object-fit:contain;pointer-events:none}
+.mini-pill svg{width:15px;height:15px;flex:0 0 15px}
 
-/* Hard reset responsive layout: viewport-wide Matrix + centered launcher. */
-html,body{box-sizing:border-box;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;overflow-x:hidden!important}
-body{display:grid!important;grid-template-columns:minmax(0,1fr)!important;justify-items:center!important;align-items:stretch!important;width:100vw!important;min-width:100vw!important;min-height:100vh!important;min-height:100dvh!important}
-.matrix-canvas{position:fixed!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-width:100vw!important;max-width:none!important;display:block!important}
-main{grid-column:1!important;justify-self:center!important;align-self:center!important;position:relative!important;left:auto!important;right:auto!important;transform:none!important;width:min(100vw,560px)!important;min-width:0!important;max-width:560px!important;margin:0 auto!important}
-
-/* Entry uses the same translucent glass treatment as the other primary tiles. */
-.tile.entry{
-  /* Match the translucent glass treatment of the Dashboard, Sheets and LINE tiles. */
-  --tile-a:rgba(255,77,176,.34);
-  --tile-b:rgba(105,27,135,.22);
-  --edge:rgba(255,123,192,.70);
-  --glow:rgba(255,54,157,.12);
-  --icon-top:rgba(255,163,217,.18);
-  --icon-bottom:rgba(50,4,47,.55);
-  --icon-edge:rgba(255,178,222,.52);
-}
-.backup-mini{
-  width:clamp(108px,28vw,124px);
-  min-height:44px;
-  border:1px solid rgba(62,177,255,.82);
-  background:linear-gradient(145deg,rgba(13,99,167,.70),rgba(3,30,63,.82));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 -8px 14px rgba(0,0,0,.24),0 4px 12px rgba(0,0,0,.24),0 0 17px rgba(0,125,255,.16);
-}
-.backup-mini-label{color:#e8f8ff;text-shadow:0 1px 4px rgba(0,0,0,.35)}
-.backup-mini img{width:29px;height:29px;flex-basis:29px}
-
+@media(min-width:560px){.grid{gap:13px}.tile{aspect-ratio:.96}.tile svg{max-width:235px;max-height:235px}}
+@media(max-height:760px){main{gap:9px;padding-top:8px}.brand-mark{width:clamp(98px,20vh,138px);height:clamp(98px,20vh,138px)}h1{font-size:clamp(26px,7vw,35px)}.subtitle{font-size:clamp(18px,4.5vw,24px)}.grid{gap:8px}.tile{aspect-ratio:1.03;border-radius:22px}.mini-status{padding:8px 11px;gap:6px}}
+@media(prefers-reduced-motion:reduce){.tile,.tile svg,.tile:before,.mini-pill{animation:none!important;transition:none!important}.matrix-canvas{opacity:.55}.tile:active,.tile:hover{transform:none}}
 </style>
 </head>
 <body>
 <canvas class="matrix-canvas" id="matrixCanvas" aria-hidden="true"></canvas>
 <main aria-label="Money Tracker app launcher">
-<header class="brand">
-<svg class="brand-mark" viewBox="0 0 160 160" role="img" aria-label="Money Tracker finance icon">
-<defs>
- <linearGradient id="headerGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#063947"/><stop offset=".52" stop-color="#031821"/><stop offset="1" stop-color="#003d31"/></linearGradient>
- <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#53ffc0"/><stop offset="1" stop-color="#00d77f"/></linearGradient>
- <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00d7ff"/><stop offset=".5" stop-color="#6bffd5"/><stop offset="1" stop-color="#00db79"/></linearGradient>
- <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0a0"/><stop offset="1" stop-color="#ffc332"/></linearGradient>
- <filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter>
-</defs>
-<rect x="8" y="8" width="144" height="144" rx="39" fill="#00ffc0" opacity=".2" filter="url(#soft)"/>
-<rect x="7" y="7" width="146" height="146" rx="40" fill="url(#headerGlass)" stroke="url(#rim)" stroke-width="2"/>
-<rect x="10" y="10" width="140" height="140" rx="37" fill="none" stroke="rgba(255,255,255,.12)"/>
-<rect x="29" y="81" width="22" height="45" rx="7" fill="url(#bar)"/>
-<rect x="60" y="57" width="22" height="69" rx="7" fill="url(#bar)"/>
-<rect x="91" y="69" width="22" height="57" rx="7" fill="url(#bar)"/>
-<circle cx="111" cy="42" r="23" fill="#ffc845" opacity=".25" filter="url(#soft)"/>
-<circle cx="111" cy="42" r="21" fill="url(#gold)" stroke="#fff3b5" stroke-width="1.2"/>
-<path d="M111 31v22M100 42h22" stroke="#3d3004" stroke-width="5" stroke-linecap="round"/>
-</svg>
-<div><h1>Money Tracker</h1><p class="subtitle">Dashboard</p></div>
-</header>
-<nav class="grid" aria-label="App links">
-<a class="tile dashboard" href="https://script.google.com/macros/s/AKfycbzGC0qvGpfZ8OmwmdCT6fKiFZTBgW0S2AKghqW1k3leFL5cQjsp-z3P3H3z0fF-NV1V/exec" target="_blank" rel="noopener noreferrer" aria-label="Open Dashboard">
-<svg viewBox="0 0 180 180" role="img" aria-hidden="true">
-<defs><linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fefefe"/><stop offset="1" stop-color="#dcebf6"/></linearGradient><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#36567f"/><stop offset=".5" stop-color="#102c4d"/><stop offset="1" stop-color="#06182c"/></linearGradient><linearGradient id="coin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff17c"/><stop offset="1" stop-color="#ff9f00"/></linearGradient></defs>
-<rect x="13" y="15" width="151" height="119" rx="19" fill="url(#metal)" stroke="#7bdcff" stroke-width="2"/><rect x="20" y="22" width="137" height="104" rx="13" fill="url(#screen)"/><rect x="27" y="31" width="82" height="87" rx="5" fill="#f5f9ff"/>
-<path d="M33 98L51 80 65 85 82 62 99 48" fill="none" stroke="#02b75e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M86 48h13v13" fill="none" stroke="#02b75e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="33" y="101" width="12" height="13" rx="2" fill="#ff4054"/><rect x="48" y="89" width="12" height="25" rx="2" fill="#ff9c2d"/><rect x="63" y="79" width="12" height="35" rx="2" fill="#ffc72f"/><rect x="78" y="68" width="12" height="46" rx="2" fill="#0ac279"/><rect x="93" y="56" width="12" height="58" rx="2" fill="#238af0"/>
-<rect x="114" y="35" width="36" height="65" rx="7" fill="#f4f9ff" stroke="#cbdde9"/><circle cx="132" cy="57" r="13" fill="#11c77a"/><path d="M132 44a13 13 0 0 1 13 13h-13z" fill="#ff4653"/><path d="M132 57l9 9A13 13 0 0 1 132 70z" fill="#ff4653"/><circle cx="121" cy="82" r="3.5" fill="#0ec478"/><rect x="128" y="79" width="16" height="5" rx="2.5" fill="#93a8bf"/><circle cx="121" cy="92" r="3.5" fill="#ff3c45"/><rect x="128" y="89" width="16" height="5" rx="2.5" fill="#93a8bf"/>
-<path d="M70 136h38l8 10H60z" fill="url(#metal)"/><rect x="54" y="145" width="71" height="6" rx="3" fill="#142c49"/>
-<ellipse cx="123" cy="134" rx="20" ry="7" fill="#dd8000"/><path d="M103 125h40v10c0 7-40 7-40 0z" fill="#ffb11d" stroke="#f58c00" stroke-width="1.5"/><ellipse cx="123" cy="125" rx="20" ry="7" fill="#ffcf45" stroke="#ffd966" stroke-width="1.5"/><circle cx="139" cy="140" r="19" fill="url(#coin)" stroke="#fff0a0" stroke-width="2"/><circle cx="139" cy="140" r="14" fill="none" stroke="#dd8500" stroke-width="1.5"/><path d="M144 133c-2-4-10-3-10 1 0 5 10 3 10 8 0 4-7 6-11 1M139 130v20" fill="none" stroke="#fff0a0" stroke-width="2.4" stroke-linecap="round"/>
-</svg></a>
-<a class="tile sheets" href="https://docs.google.com/spreadsheets/d/1WLIRo-jHN1IIBQTnGeKp9rsh-a0ntzjDt35XrKXHN-Q/edit?gid=34336380#gid=34336380" target="_blank" rel="noopener noreferrer" aria-label="Open Google Sheets">
-<svg viewBox="0 0 180 180" role="img" aria-hidden="true"><defs><linearGradient id="sheetIcon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#15c879"/><stop offset="1" stop-color="#008746"/></linearGradient></defs>
-<rect x="24" y="18" width="132" height="144" rx="28" fill="#f9ffff"/><path d="M61 43h46l26 26v72a6 6 0 0 1-6 6H61a6 6 0 0 1-6-6V49a6 6 0 0 1 6-6z" fill="url(#sheetIcon)"/><path d="M107 43v21a5 5 0 0 0 5 5h21z" fill="#9ef1c9"/><rect x="70" y="82" width="50" height="39" rx="2" fill="none" stroke="#fff" stroke-width="4"/><path d="M70 95h50M70 108h50M86 82v39M103 82v39" stroke="#fff" stroke-width="3.5"/></svg></a>
-<a class="tile line" href="https://lin.ee/Tv43Fj9" target="_blank" rel="noopener noreferrer" aria-label="Open Money Tracker LINE Official Account">
-<svg viewBox="0 0 180 180" role="img" aria-hidden="true"><defs><linearGradient id="lineBox" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2cff68"/><stop offset="1" stop-color="#00bb41"/></linearGradient></defs><rect x="24" y="24" width="132" height="132" rx="37" fill="url(#lineBox)" stroke="#55ff83" stroke-width="1.5"/><path d="M90 49c-28 0-50 18-50 42 0 18 13 33 33 39l-2 18c0 3 3 4 6 2l21-17c25-3 42-20 42-42 0-24-22-42-50-42z" fill="#fff"/><text x="90" y="97" font-family="Arial,sans-serif" font-weight="800" font-size="24" fill="#06c755" text-anchor="middle">LINE</text></svg></a>
-<a class="tile entry" href="https://script.google.com/macros/s/AKfycbz3fkbBgqKROrEy4hq3vdLrS930Syr-MiEVWL4x5SiCP-VMVbPZX31zQHIq7oKrzKLn/exec" target="_blank" rel="noopener noreferrer" aria-label="Open transaction entry form" title="บันทึกรายการ"><img class="tile-icon" src="./icons/entry.svg" alt="" aria-hidden="true" width="256" height="256"></a>
-</nav>
-<div class="backup-mini-wrap">
-<a class="backup-mini" href="https://drive.google.com/drive/folders/1_rs97qRjy1SAw_SuGJyuCG4Q8CF9cim0" target="_blank" rel="noopener noreferrer" aria-label="Open Backup folder" title="Backup folder">
-<span class="backup-mini-label">Backup</span>
-<img src="./icons/backup.svg" alt="" aria-hidden="true" width="29" height="29">
-</a>
-</div>
+  <header class="brand">
+    <svg class="brand-mark" viewBox="0 0 160 160" role="img" aria-label="Money Tracker finance icon">
+      <defs>
+        <linearGradient id="headerGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#063947"/><stop offset=".52" stop-color="#031821"/><stop offset="1" stop-color="#003d31"/></linearGradient>
+        <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#53ffc0"/><stop offset="1" stop-color="#00d77f"/></linearGradient>
+        <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00d7ff"/><stop offset=".5" stop-color="#6bffd5"/><stop offset="1" stop-color="#00db79"/></linearGradient>
+        <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0a0"/><stop offset="1" stop-color="#ffc332"/></linearGradient>
+        <filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter>
+      </defs>
+      <rect x="8" y="8" width="144" height="144" rx="39" fill="#00ffc0" opacity=".2" filter="url(#soft)"/>
+      <rect x="7" y="7" width="146" height="146" rx="40" fill="url(#headerGlass)" stroke="url(#rim)" stroke-width="2"/>
+      <rect x="10" y="10" width="140" height="140" rx="37" fill="none" stroke="rgba(255,255,255,.12)"/>
+      <rect x="29" y="81" width="22" height="45" rx="7" fill="url(#bar)"/>
+      <rect x="60" y="57" width="22" height="69" rx="7" fill="url(#bar)"/>
+      <rect x="91" y="69" width="22" height="57" rx="7" fill="url(#bar)"/>
+      <circle cx="111" cy="42" r="23" fill="#ffc845" opacity=".25" filter="url(#soft)"/>
+      <circle cx="111" cy="42" r="21" fill="url(#gold)" stroke="#fff3b5" stroke-width="1.2"/>
+      <path d="M111 31v22M100 42h22" stroke="#3d3004" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+    <div><h1>Money Tracker</h1><p class="subtitle">Dashboard</p></div>
+  </header>
+
+  <section class="mini-status" id="miniStatus" aria-label="สรุปผลรวมเดือนล่าสุด">
+    <div class="mini-status-top">
+      <span class="mini-month" id="msMonth">สรุปเดือนล่าสุด · กำลังโหลด…</span>
+      <div class="mini-top-right">
+        <span class="mini-invest-pill" id="msInvest" hidden>ลงทุน 0 ฿</span>
+        <a class="mini-recheck-badge loading" id="msRecheck" href="https://docs.google.com/spreadsheets/d/1WLIRo-jHN1IIBQTnGeKp9rsh-a0ntzjDt35XrKXHN-Q/edit?gid=1931047206#gid=1931047206" target="_blank" rel="noopener noreferrer" aria-label="สถานะ RE-CHECK">…</a>
+      </div>
+    </div>
+    <div class="mini-kpis">
+      <div class="mini-kpi">
+        <span class="mini-kpi-label">รายรับ</span>
+        <span class="mini-kpi-val inc" id="msIncome">—</span>
+      </div>
+      <div class="mini-kpi">
+        <span class="mini-kpi-label">รายจ่าย</span>
+        <span class="mini-kpi-val exp" id="msExpense">—</span>
+      </div>
+      <div class="mini-kpi">
+        <span class="mini-kpi-label">คงเหลือ</span>
+        <span class="mini-kpi-val bal" id="msBalance">—</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="grid" aria-label="App links">
+    <a class="tile dashboard" href="https://script.google.com/macros/s/AKfycbzGC0qvGpfZ8OmwmdCT6fKiFZTBgW0S2AKghqW1k3leFL5cQjsp-z3P3H3z0fF-NV1V/exec" target="_blank" rel="noopener noreferrer" aria-label="Open Dashboard">
+      <svg viewBox="0 0 180 180" role="img" aria-hidden="true">
+        <defs><linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fefefe"/><stop offset="1" stop-color="#dcebf6"/></linearGradient><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#36567f"/><stop offset=".5" stop-color="#102c4d"/><stop offset="1" stop-color="#06182c"/></linearGradient><linearGradient id="coin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff17c"/><stop offset="1" stop-color="#ff9f00"/></linearGradient></defs>
+        <rect x="13" y="15" width="151" height="119" rx="19" fill="url(#metal)" stroke="#7bdcff" stroke-width="2"/><rect x="20" y="22" width="137" height="104" rx="13" fill="url(#screen)"/><rect x="27" y="31" width="82" height="87" rx="5" fill="#f5f9ff"/>
+        <path d="M33 98L51 80 65 85 82 62 99 48" fill="none" stroke="#02b75e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M86 48h13v13" fill="none" stroke="#02b75e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="33" y="101" width="12" height="13" rx="2" fill="#ff4054"/><rect x="48" y="89" width="12" height="25" rx="2" fill="#ff9c2d"/><rect x="63" y="79" width="12" height="35" rx="2" fill="#ffc72f"/><rect x="78" y="68" width="12" height="46" rx="2" fill="#0ac279"/><rect x="93" y="56" width="12" height="58" rx="2" fill="#238af0"/>
+        <rect x="114" y="35" width="36" height="65" rx="7" fill="#f4f9ff" stroke="#cbdde9"/><circle cx="132" cy="57" r="13" fill="#11c77a"/><path d="M132 44a13 13 0 0 1 13 13h-13z" fill="#ff4653"/><path d="M132 57l9 9A13 13 0 0 1 132 70z" fill="#ff4653"/><circle cx="121" cy="82" r="3.5" fill="#0ec478"/><rect x="128" y="79" width="16" height="5" rx="2.5" fill="#93a8bf"/><circle cx="121" cy="92" r="3.5" fill="#ff3c45"/><rect x="128" y="89" width="16" height="5" rx="2.5" fill="#93a8bf"/>
+        <path d="M70 136h38l8 10H60z" fill="url(#metal)"/><rect x="54" y="145" width="71" height="6" rx="3" fill="#142c49"/>
+        <ellipse cx="123" cy="134" rx="20" ry="7" fill="#dd8000"/><path d="M103 125h40v10c0 7-40 7-40 0z" fill="#ffb11d" stroke="#f58c00" stroke-width="1.5"/><ellipse cx="123" cy="125" rx="20" ry="7" fill="#ffcf45" stroke="#ffd966" stroke-width="1.5"/><circle cx="139" cy="140" r="19" fill="url(#coin)" stroke="#fff0a0" stroke-width="2"/><circle cx="139" cy="140" r="14" fill="none" stroke="#dd8500" stroke-width="1.5"/><path d="M144 133c-2-4-10-3-10 1 0 5 10 3 10 8 0 4-7 6-11 1M139 130v20" fill="none" stroke="#fff0a0" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </a>
+    <a class="tile sheets" href="https://docs.google.com/spreadsheets/d/1WLIRo-jHN1IIBQTnGeKp9rsh-a0ntzjDt35XrKXHN-Q/edit?gid=34336380#gid=34336380" target="_blank" rel="noopener noreferrer" aria-label="Open Google Sheets">
+      <svg viewBox="0 0 180 180" role="img" aria-hidden="true"><defs><linearGradient id="sheetIcon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#15c879"/><stop offset="1" stop-color="#008746"/></linearGradient></defs>
+        <rect x="24" y="18" width="132" height="144" rx="28" fill="#f9ffff"/><path d="M61 43h46l26 26v72a6 6 0 0 1-6 6H61a6 6 0 0 1-6-6V49a6 6 0 0 1 6-6z" fill="url(#sheetIcon)"/><path d="M107 43v21a5 5 0 0 0 5 5h21z" fill="#9ef1c9"/><rect x="70" y="82" width="50" height="39" rx="2" fill="none" stroke="#fff" stroke-width="4"/><path d="M70 95h50M70 108h50M86 82v39M103 82v39" stroke="#fff" stroke-width="3.5"/>
+      </svg>
+    </a>
+    <a class="tile line" href="https://lin.ee/Tv43Fj9" target="_blank" rel="noopener noreferrer" aria-label="Open Money Tracker LINE Official Account">
+      <svg viewBox="0 0 180 180" role="img" aria-hidden="true"><defs><linearGradient id="lineBox" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2cff68"/><stop offset="1" stop-color="#00bb41"/></linearGradient></defs><rect x="24" y="24" width="132" height="132" rx="37" fill="url(#lineBox)" stroke="#55ff83" stroke-width="1.5"/><path d="M90 49c-28 0-50 18-50 42 0 18 13 33 33 39l-2 18c0 3 3 4 6 2l21-17c25-3 42-20 42-42 0-24-22-42-50-42z" fill="#fff"/><text x="90" y="97" font-family="Arial,sans-serif" font-weight="800" font-size="24" fill="#06c755" text-anchor="middle">LINE</text></svg>
+    </a>
+    <a class="tile entry" href="https://script.google.com/macros/s/AKfycbz3fkbBgqKROrEy4hq3vdLrS930Syr-MiEVWL4x5SiCP-VMVbPZX31zQHIq7oKrzKLn/exec" target="_blank" rel="noopener noreferrer" aria-label="Open transaction entry form" title="บันทึกรายการ">
+      <img class="tile-icon" src="./icons/entry.svg" alt="" aria-hidden="true" width="256" height="256">
+    </a>
+  </nav>
+
+  <nav class="mini-pills-row" aria-label="ทางลัดเพิ่มเติม">
+    <a class="mini-pill text-entry" href="https://script.google.com/macros/s/AKfycbz3fkbBgqKROrEy4hq3vdLrS930Syr-MiEVWL4x5SiCP-VMVbPZX31zQHIq7oKrzKLn/exec?mode=text" target="_blank" rel="noopener noreferrer" aria-label="เปิด Web Text บันทึกแบบ 0 Credit" title="Web Text · 0 Credit">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <span>Text · 0฿</span>
+    </a>
+    <a class="mini-pill recheck" href="https://docs.google.com/spreadsheets/d/1WLIRo-jHN1IIBQTnGeKp9rsh-a0ntzjDt35XrKXHN-Q/edit?gid=1931047206#gid=1931047206" target="_blank" rel="noopener noreferrer" aria-label="เปิดแท็บ RE-CHECK" title="RE-CHECK">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>RE-CHECK</span>
+    </a>
+    <a class="mini-pill backup" href="https://drive.google.com/drive/folders/1_rs97qRjy1SAw_SuGJyuCG4Q8CF9cim0" target="_blank" rel="noopener noreferrer" aria-label="เปิดโฟลเดอร์ Backup" title="Backup folder">
+      <img src="./icons/backup.svg" alt="" aria-hidden="true" width="20" height="20">
+      <span>Backup</span>
+    </a>
+  </nav>
 </main>
+
 <script>
+// Live Monthly Mini Status (SWR cache + read-only GAS endpoint)
+(() => {
+  const API_URL = "https://script.google.com/macros/s/AKfycbzGC0qvGpfZ8OmwmdCT6fKiFZTBgW0S2AKghqW1k3leFL5cQjsp-z3P3H3z0fF-NV1V/exec?api=mini-status";
+  const CACHE_KEY = "mt_hub_mini_v1";
+  const fmt = n => new Intl.NumberFormat("th-TH-u-nu-latn", { minimumFractionDigits: Math.abs(n % 1) > 0.001 ? 2 : 0, maximumFractionDigits: 2 }).format(Number(n) || 0);
+
+  function renderStatus(d, stale = false) {
+    if (!d || d.status !== "ok") return;
+    const monthEl = document.getElementById("msMonth");
+    const incEl = document.getElementById("msIncome");
+    const expEl = document.getElementById("msExpense");
+    const balEl = document.getElementById("msBalance");
+    const invEl = document.getElementById("msInvest");
+    const recEl = document.getElementById("msRecheck");
+
+    monthEl.textContent = "สรุปทั้งเดือน · " + (d.monthLabel || "-") + (stale ? " (กำลังซิงก์…)" : "");
+    incEl.textContent = fmt(d.income) + " ฿";
+    expEl.textContent = fmt(d.expense) + " ฿";
+    const bal = Number(d.balance) || 0;
+    balEl.textContent = (bal > 0 ? "+" : "") + fmt(bal) + " ฿";
+    balEl.classList.toggle("neg", bal < 0);
+    balEl.classList.toggle("bal", bal >= 0);
+
+    const inv = Number(d.invest) || 0;
+    if (inv > 0) {
+      invEl.hidden = false;
+      invEl.textContent = "ลงทุน " + fmt(inv) + " ฿";
+    } else {
+      invEl.hidden = true;
+    }
+
+    const pending = Number(d.pendingRecheck) || 0;
+    if (pending > 0) {
+      recEl.className = "mini-recheck-badge warn";
+      recEl.textContent = "⚠ " + pending + " ค้าง";
+    } else {
+      recEl.className = "mini-recheck-badge ok";
+      recEl.textContent = "✓ 0";
+    }
+  }
+
+  let hasCache = false;
+  try {
+    const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+    if (cached && cached.status === "ok") {
+      hasCache = true;
+      renderStatus(cached, true);
+    }
+  } catch (_) {}
+
+  fetch(API_URL, { method: "GET", cache: "no-store" })
+    .then(res => res.ok ? res.json() : Promise.reject(new Error("HTTP " + res.status)))
+    .then(data => {
+      if (data && data.status === "ok") {
+        renderStatus(data, false);
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (_) {}
+      }
+    })
+    .catch(() => {
+      if (!hasCache) {
+        const m = document.getElementById("msMonth");
+        if (m) m.textContent = "สรุปเดือนล่าสุด · ออฟไลน์";
+        const r = document.getElementById("msRecheck");
+        if (r) r.textContent = "—";
+      }
+    });
+})();
+
+// Matrix rain: locked to 60 fps with zero shadowBlur for smooth 120Hz mobile & low GPU load
 (() => {
   const canvas = document.getElementById("matrixCanvas");
   if (!canvas) return;
@@ -144,9 +258,8 @@ main{grid-column:1!important;justify-self:center!important;align-self:center!imp
   if (!ctx) return;
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // A Matrix-style rain: distinct vertical streams, bright leading glyphs,
-  // randomized katakana/digits, variable stream lengths and layered tails.
   const glyphs = "ｦｧｨｩｪｫｬｭｮｯｰｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜ0123456789:・.=*+-<>¦";
+  const MIN_FRAME_MS = 1000 / 60 - 0.5;
   let width = 0, height = 0, streams = [], raf = 0, lastFrame = 0, running = false;
   const rand = (max) => Math.floor(Math.random() * max);
   const pick = () => glyphs[rand(glyphs.length)];
@@ -160,18 +273,7 @@ main{grid-column:1!important;justify-self:center!important;align-self:center!imp
     stream.opacity = 0.52 + Math.random() * 0.42;
     stream.changeEvery = 0.045 + Math.random() * 0.08;
     stream.charTimer = 0;
-    if (initial) {
-      stream.y = Math.random() * height;
-    } else {
-      stream.y = -rand(28) * stream.fontSize;
-    }
-  }
-
-  function makeStream(x) {
-    const stream = { x, y: 0, count: 0, chars: [], fontSize: 14,
-      speed: 150, opacity: 0.8, changeEvery: 0.08, charTimer: 0 };
-    resetStream(stream, true);
-    return stream;
+    stream.y = initial ? Math.random() * height : -rand(28) * stream.fontSize;
   }
 
   function resize() {
@@ -183,42 +285,27 @@ main{grid-column:1!important;justify-self:center!important;align-self:center!imp
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     streams = [];
-    const spacing = width < 420 ? 18 : 27;
+    const spacing = width < 420 ? 19 : 27;
     for (let x = 2; x < width; x += spacing) {
       if (Math.random() < 0.025) continue;
-      streams.push(makeStream(x));
+      const s = { x, y: 0, count: 0, chars: [], fontSize: 14, speed: 150, opacity: 0.8, changeEvery: 0.08, charTimer: 0 };
+      resetStream(s, true);
+      streams.push(s);
     }
 
-    ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = "rgba(0, 12, 8, .98)";
     ctx.fillRect(0, 0, width, height);
-    // Keep the rain animated on desktop too, even when reduced-motion is enabled.
-  }
-
-  function drawStatic() {
-    ctx.textBaseline = "top";
-    for (const stream of streams) {
-      ctx.font = stream.fontSize + "px monospace";
-      for (let i = 0; i < stream.count; i++) {
-        const y = stream.y - i * stream.fontSize;
-        if (y < 0 || y > height) continue;
-        if (i === 0) {
-          ctx.fillStyle = "rgba(235,255,240,.92)";
-        } else {
-          const alpha = Math.max(.06, stream.opacity * (1 - i / stream.count));
-          ctx.fillStyle = "rgba(0,255,105," + alpha.toFixed(2) + ")";
-        }
-        ctx.fillText(stream.chars[i], stream.x, y);
-      }
-    }
   }
 
   function frame(now) {
     if (!running || document.hidden) { raf = 0; return; }
-    const dt = lastFrame ? Math.min((now - lastFrame) / 1000, 0.05) : 1 / 60;
+    if (lastFrame && (now - lastFrame) < MIN_FRAME_MS) {
+      raf = requestAnimationFrame(frame);
+      return;
+    }
+    const dt = lastFrame ? Math.min((now - lastFrame) / 1000, 0.06) : 1 / 60;
     lastFrame = now;
 
-    // Longer trails reveal the movement direction while delta-time preserves smooth motion.
     const fadeAlpha = 1 - Math.pow(0.965, dt * 60);
     ctx.fillStyle = "rgba(0, 12, 8, " + fadeAlpha.toFixed(3) + ")";
     ctx.fillRect(0, 0, width, height);
@@ -232,9 +319,7 @@ main{grid-column:1!important;justify-self:center!important;align-self:center!imp
         if (Math.random() < .86) stream.chars[0] = pick();
         const changes = 2 + rand(4);
         for (let n = 0; n < changes; n++) {
-          if (Math.random() < .78) {
-            stream.chars[rand(stream.count)] = pick();
-          }
+          if (Math.random() < .78) stream.chars[rand(stream.count)] = pick();
         }
       }
 
@@ -244,28 +329,20 @@ main{grid-column:1!important;justify-self:center!important;align-self:center!imp
         if (y < -stream.fontSize || y > height + stream.fontSize) continue;
 
         if (i === 0) {
-          ctx.shadowBlur = 9;
-          ctx.shadowColor = "rgba(75,255,150,.95)";
-          ctx.fillStyle = "rgba(239,255,244,.98)";
+          ctx.fillStyle = "rgba(240,255,246,.98)";
         } else if (i < 4) {
           const alpha = stream.opacity * (1 - i * .12);
-          ctx.shadowBlur = 4;
-          ctx.shadowColor = "rgba(0,255,105,.55)";
-          ctx.fillStyle = "rgba(40,255,120," + alpha.toFixed(2) + ")";
+          ctx.fillStyle = "rgba(58,255,136," + alpha.toFixed(2) + ")";
         } else {
           const tail = Math.max(.045, stream.opacity * Math.pow(1 - i / stream.count, 1.35));
-          ctx.shadowBlur = 0;
           ctx.fillStyle = "rgba(0,210,82," + tail.toFixed(2) + ")";
         }
         ctx.fillText(stream.chars[i], stream.x, y);
       }
 
-      if (stream.y - stream.count * stream.fontSize > height) {
-        resetStream(stream);
-      }
+      if (stream.y - stream.count * stream.fontSize > height) resetStream(stream);
     }
 
-    ctx.shadowBlur = 0;
     raf = requestAnimationFrame(frame);
   }
 
@@ -287,6 +364,7 @@ main{grid-column:1!important;justify-self:center!important;align-self:center!imp
   window.addEventListener("resize", resize, { passive: true });
   window.addEventListener("pagehide", stop, { passive: true });
 })();
+
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
 }
