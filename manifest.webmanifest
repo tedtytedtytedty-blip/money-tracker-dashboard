@@ -25,5 +25,28 @@
       "type": "image/svg+xml",
       "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "พิมพ์รายการ (0 Credit)",
+      "short_name": "Text 0฿",
+      "description": "เปิดหน้า Web Text เพื่อพิมพ์บันทึกหลายรายการแบบไม่ใช้เครดิต Make",
+      "url": "./?go=text",
+      "icons": [{ "src": "./icons/entry.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "เปิด Dashboard",
+      "short_name": "Dashboard",
+      "description": "เปิดแดชบอร์ดสรุปรายรับ-รายจ่ายล่าสุด",
+      "url": "./?go=dashboard",
+      "icons": [{ "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "ตรวจ RE-CHECK",
+      "short_name": "RE-CHECK",
+      "description": "เปิดแท็บ RE-CHECK ใน Google Sheets",
+      "url": "./?go=recheck",
+      "icons": [{ "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    }
   ]
 }
