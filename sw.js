@@ -1,4 +1,4 @@
-const CACHE_NAME = "money-tracker-dashboard-v17";
+const CACHE_NAME = "money-tracker-dashboard-v18";
 const APP_SHELL = [
   "./",
   "./index.html",
